@@ -1,0 +1,24 @@
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+import joblib
+
+# 📊 Load dataset
+data = pd.read_csv("dataset.csv")
+
+# 🧠 Split data
+X = data[['age']]   # input (car age)
+y = data['price']   # output (price)
+
+# 🤖 Create model
+model = LinearRegression()
+
+# 📚 Train model
+model.fit(X, y)
+
+# 💾 Save model as .pkl file
+joblib.dump(model, "car_price_model.pkl")
+
+print("✅ Model trained successfully!")
+print("📁 File saved as car_price_model.pkl")
+print("📈 Slope:", model.coef_[0])
+print("📉 Intercept:", model.intercept_)
